@@ -1,0 +1,69 @@
+<app-header/>
+<div class="content">
+  <app-navbar/>
+  <div class="main scroll">
+    <div class="report-shell">
+      <div class="report-banner">
+        <div class="report-banner__eyebrow">Thống kê và báo cáo</div>
+        <h1>Checklist rà soát thiết kế phần mềm</h1>
+        <p>
+          Bảng dịch sang tiếng Việt, hiển thị kết quả đánh giá, số error và ghi chú theo đúng kiểu trong ảnh.
+        </p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-card__label">Tổng mục</div>
+          <div class="summary-card__value">{{ totalItems }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card__label">Pass</div>
+          <div class="summary-card__value summary-card__value--pass">{{ passCount }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card__label">False</div>
+          <div class="summary-card__value summary-card__value--false">{{ falseCount }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card__label">NA</div>
+          <div class="summary-card__value summary-card__value--na">{{ naCount }}</div>
+        </div>
+        <div class="summary-card summary-card--wide">
+          <div class="summary-card__label">Số error</div>
+          <div class="summary-card__value">{{ totalErrors }}</div>
+        </div>
+      </div>
+
+      <section *ngFor="let section of checklistSections; trackBy: trackBySectionTitle" class="section">
+        <h2 class="section__title">{{ section.title }}</h2>
+        <p class="section__description">{{ section.description }}</p>
+
+        <div class="table-wrap">
+          <table class="checklist-table">
+            <thead>
+              <tr>
+                <th>Item no.</th>
+                <th>Nội dung câu hỏi</th>
+                <th>Kết quả</th>
+                <th>Số error</th>
+                <th>Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of section.items; trackBy: trackByItemNo">
+                <td>{{ item.itemNo }}</td>
+                <td class="item-question">{{ item.question }}</td>
+                <td>
+                  <span class="status-chip" [ngClass]="item.result.toLowerCase()">{{ item.result }}</span>
+                </td>
+                <td class="error-count">{{ item.errorCount }}</td>
+                <td class="note-cell">{{ item.note || '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<app-footer/>

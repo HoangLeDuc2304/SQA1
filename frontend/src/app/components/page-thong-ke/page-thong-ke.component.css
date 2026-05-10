@@ -1,0 +1,250 @@
+.content {
+  width: 100vw;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, #f7f0d9 0%, #f4efe5 100%);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.report-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #fffdf8;
+  border: 1px solid #e4d8ab;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(92, 73, 12, 0.12);
+  overflow: hidden;
+}
+
+.report-banner {
+  padding: 24px 28px;
+  background: linear-gradient(90deg, #ffe033 0%, #fff4a7 100%);
+  border-bottom: 1px solid #dcc95f;
+}
+
+.report-banner__eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a5c00;
+}
+
+.report-banner h1 {
+  margin: 8px 0 6px;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #1f1f1f;
+}
+
+.report-banner p {
+  margin: 0;
+  font-size: 14px;
+  color: #6a5b2f;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 28px 10px;
+}
+
+.summary-card {
+  background: #ffffff;
+  border: 1px solid #eadfb9;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+}
+
+.summary-card--wide {
+  grid-column: span 1;
+}
+
+.summary-card__label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8e7d53;
+}
+
+.summary-card__value {
+  margin-top: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #171717;
+}
+
+.summary-card__value--pass {
+  color: #0f8a2d;
+}
+
+.summary-card__value--false {
+  color: #b11212;
+}
+
+.summary-card__value--na {
+  color: #9f6a00;
+}
+
+.section {
+  padding: 18px 28px 28px;
+}
+
+.section + .section {
+  border-top: 1px solid #ebe1c2;
+}
+
+.section__title {
+  margin: 0;
+  font-size: 20px;
+  color: #1e1e1e;
+}
+
+.section__description {
+  margin: 6px 0 16px;
+  color: #6d6d6d;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.checklist-table {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+}
+
+.checklist-table th,
+.checklist-table td {
+  border: 1px solid #d9d9d9;
+  padding: 12px 10px;
+  vertical-align: top;
+}
+
+.checklist-table thead {
+  background: #f4f1eb;
+}
+
+.checklist-table th {
+  text-align: center;
+  font-weight: 700;
+  color: #222;
+}
+
+.checklist-table th:nth-child(1),
+.checklist-table td:nth-child(1) {
+  width: 74px;
+  text-align: center;
+}
+
+.checklist-table th:nth-child(2),
+.checklist-table td:nth-child(2) {
+  width: auto;
+}
+
+.checklist-table th:nth-child(3),
+.checklist-table td:nth-child(3) {
+  width: 140px;
+  text-align: center;
+}
+
+.checklist-table th:nth-child(4),
+.checklist-table td:nth-child(4) {
+  width: 120px;
+  text-align: center;
+}
+
+.checklist-table th:nth-child(5),
+.checklist-table td:nth-child(5) {
+  width: 28%;
+}
+
+.item-question {
+  line-height: 1.5;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.status-chip.pass {
+  color: #0f8a2d;
+  background: #e2f5d1;
+}
+
+.status-chip.false {
+  color: #b11212;
+  background: #f7d3d3;
+}
+
+.status-chip.na {
+  color: #9a6500;
+  background: #f7e2b5;
+}
+
+.error-count {
+  font-weight: 700;
+}
+
+.note-cell {
+  color: #333;
+}
+
+.scroll {
+  overflow-y: auto;
+}
+
+@media (max-width: 46.1875em) {
+  .main {
+    padding: 16px;
+  }
+
+  .report-banner h1 {
+    font-size: 24px;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+  }
+
+  .section {
+    padding: 16px;
+  }
+
+  table.checklist-table {
+    min-width: 980px;
+  }
+}
+
+@media (min-width: 1020px) and (max-width: 1200px){
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 46.25em) and (max-width: 63.9375em){
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
